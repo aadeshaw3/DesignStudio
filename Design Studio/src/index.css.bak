@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --border: 220 35% 15%;
+    --input: 220 35% 15%;
+    --ring: 240 95% 65%;
+    --background: 220 50% 3%;
+    --foreground: 220 25% 98%;
+    --canvas-bg: 220 50% 4%;
+    --canvas-grid: 220 40% 10%;
+    --canvas-accent: 240 95% 65%;
+    --card: 220 45% 5%;
+    --card-foreground: 220 25% 98%;
+    --popover: 220 45% 5%;
+    --popover-foreground: 220 25% 98%;
+    --primary: 240 95% 65%;
+    --primary-foreground: 220 25% 98%;
+    --primary-glow: 240 95% 75%;
+    --primary-dim: 240 85% 45%;
+    --secondary: 220 35% 18%;
+    --secondary-foreground: 220 25% 95%;
+    --muted: 220 35% 15%;
+    --muted-foreground: 220 25% 70%;
+    --accent: 270 95% 65%;
+    --accent-foreground: 220 25% 98%;
+    --success: 160 95% 45%;
+    --success-foreground: 220 25% 98%;
+    --warning: 35 95% 60%;
+    --warning-foreground: 220 25% 98%;
+    --destructive: 350 95% 65%;
+    --destructive-foreground: 220 25% 98%;
+    --radius: 0.5rem;
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.2, 1.8, 0.3, 1);
+    --transition-float: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    --grid-size: 32px;
+    --grid-color: hsl(var(--canvas-grid) / 0.06);
+    --grid-accent: hsl(var(--primary) / 0.03);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --border: 220 35% 15%;
+    --input: 220 35% 15%;
+    --ring: 240 95% 65%;
+    
+    /* Premium Dark Theme - Creative & Luxurious */
+    --background: 220 50% 3%;
+    --foreground: 220 25% 98%;
+
+    /* Creative Workspace */
+    --canvas-bg: 220 50% 4%;
+    --canvas-grid: 220 40% 10%;
+    --canvas-accent: 240 95% 65%;
+
+    /* Premium Cards & Panels */
+    --card: 220 45% 5%;
+    --card-foreground: 220 25% 98%;
+    
+    --popover: 220 45% 5%;
+    --popover-foreground: 220 25% 98%;
+
+    /* Ultra Modern Accent System */
+    --primary: 240 95% 65%;
+    --primary-foreground: 220 25% 98%;
+    --primary-glow: 240 95% 75%;
+    --primary-dim: 240 85% 45%;
+
+    /* Refined Monochromatic Scale */
+    --secondary: 220 35% 18%;
+    --secondary-foreground: 220 25% 95%;
+
+    --muted: 220 35% 15%;
+    --muted-foreground: 220 25% 70%;
+
+    --accent: 270 95% 65%;
+    --accent-foreground: 220 25% 98%;
+
+    /* Premium Status Indicators */
+    --success: 160 95% 45%;
+    --success-foreground: 220 25% 98%;
+    
+    --warning: 35 95% 60%;
+    --warning-foreground: 220 25% 98%;
+    
+    --destructive: 350 95% 65%;
+    --destructive-foreground: 220 25% 98%;
+
+    /* UI Elements */
+    --radius: 0.5rem;
+
+    /* Luxury Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))),
+                       radial-gradient(circle at bottom right, hsl(var(--primary) / 0.4), transparent 70%),
+                       linear-gradient(to right, hsl(var(--accent) / 0.1), transparent);
+    
+    --gradient-canvas: linear-gradient(180deg, hsl(var(--canvas-bg)), hsl(var(--canvas-accent) / 0.05)),
+                      radial-gradient(circle at center, hsl(var(--primary) / 0.08), transparent 60%),
+                      linear-gradient(45deg, hsl(var(--accent) / 0.03), transparent);
+    
+    --gradient-panel: linear-gradient(135deg, hsl(var(--card)), hsl(var(--muted))),
+                     radial-gradient(circle at top right, hsl(var(--primary) / 0.15), transparent 70%),
+                     linear-gradient(to bottom, hsl(var(--accent) / 0.05), transparent);
+    
+    /* Premium Shadows */
+    --shadow-primary: 0 12px 36px -6px hsl(var(--primary) / 0.35),
+                     0 6px 16px -4px hsl(var(--primary) / 0.25),
+                     0 2px 8px -2px hsl(var(--accent) / 0.15);
+    
+    --shadow-panel: 0 16px 40px -8px hsl(220 50% 2% / 0.5),
+                   0 8px 20px -4px hsl(220 50% 2% / 0.4),
+                   0 4px 12px -2px hsl(var(--primary) / 0.1);
+    
+    --shadow-glow: 0 0 60px -12px hsl(var(--primary-glow) / 0.4),
+                  0 0 30px -6px hsl(var(--primary-glow) / 0.3),
+                  0 0 15px -3px hsl(var(--accent) / 0.3);
+    
+    /* Luxurious Micro-interactions */
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.2, 1.8, 0.3, 1);
+    --transition-float: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Premium Grid System */
+    --grid-size: 32px;
+    --grid-color: hsl(var(--canvas-grid) / 0.06);
+    --grid-accent: hsl(var(--primary) / 0.03);
+  }
+
+  /* Remove dark mode overrides since we're dark by default */
+}
+
+/* Premium Design System Utilities */
+@layer utilities {
+  .canvas-grid {
+    background-image: 
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(var(--grid-accent) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-accent) 1px, transparent 1px);
+    background-size: 
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size),
+      calc(var(--grid-size) * 4) calc(var(--grid-size) * 4),
+      calc(var(--grid-size) * 4) calc(var(--grid-size) * 4);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    backdrop-filter: blur(24px);
+    background-color: hsl(var(--card) / 0.2);
+    border: 1px solid hsl(var(--border) / 0.1);
+    box-shadow: var(--shadow-panel);
+  }
+  
+  .premium-card {
+    background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--card) / 0.95), hsl(var(--card) / 0.9));
+    border: 1px solid hsl(var(--border) / 0.1);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-panel);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+  
+  .panel-gradient {
+    background: var(--gradient-panel);
+  }
+  
+  .hover-float {
+    transition: transform 500ms ease-out, box-shadow 500ms ease-out;
+  }
+  
+  .hover-float:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-primary);
+  }
+  
+  .hover-glow {
+    transition: box-shadow 300ms ease-out;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .heading-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right,
+      hsl(var(--primary)),
+      hsl(var(--primary-glow)),
+      hsl(var(--accent))
+    );
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}

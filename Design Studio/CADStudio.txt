@@ -1,0 +1,82 @@
+import React, { useState, useRef } from "react";
+import "../styles/theme.css";
+
+import Toolbar from "../components/Toolbar";
+import Sidebar from "../components/Sidebar";
+import CADCanvas from "../components/CADCanvas";
+import StatusBar from "../components/StatusBar";
+import StudyConfigForm from "../components/StudyConfigForm";
+import SLDCanvas from "../components/SLDCanvas";
+
+const CADStudio = () => {
+  const [mode, setMode] = useState("select");
+  const [picked, setPicked] = useState(null);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const [lastMouseEvent, setLastMouseEvent] = useState(null);
+
+  const canvasRef = useRef(null);
+
+  // Zoom controls — pass last mouse event for cursor‑centric zoom
+  const handleZoomIn = () => {
+    if (canvasRef.current?.zoomIn) canvasRef.current.zoomIn(lastMouseEvent);
+  };
+  const handleZoomOut = () => {
+    if (canvasRef.current?.zoomOut) canvasRef.current.zoomOut(lastMouseEvent);
+  };
+  const handleResetView = () => {
+    if (canvasRef.current?.resetView) canvasRef.current.resetView();
+  };
+
+  // Save to localStorage (replace with Project Manager IPC later)
+  const handleSave = async (data) => {
+    localStorage.setItem("cadProject", JSON.stringify(data));
+    console.log("Project saved", data);
+  };
+
+  // Load from localStorage
+  const handleLoad = async () => {
+    const raw = localStorage.getItem("cadProject");
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  };
+
+  return (
+    <div className="page cad-studio-layout">
+      <Toolbar
+        mode={mode}
+        onModeChange={setMode}
+        onZoomIn={handleZoomIn}
+        onZoomOut={handleZoomOut}
+        onResetView={handleResetView}
+      />
+
+      <div className="cad-workspace">
+        <Sidebar onPickComponent={setPicked} selected={picked} />
+        <div className="cad-container">
+          <StudyConfigForm />
+          <CADCanvas>
+            <SLDCanvas
+              ref={canvasRef}
+              mode={mode}
+              pickedComponent={picked}
+              onCursorMove={(pos, evt) => {
+                setCursorPos(pos);
+                setLastMouseEvent(evt); // store last mouse event for zoom targeting
+              }}
+              onSave={handleSave}
+              onLoad={handleLoad}
+            />
+          </CADCanvas>
+        </div>
+      </div>
+
+      <StatusBar mode={mode} cursorPos={cursorPos} />
+    </div>
+  );
+};
+
+export default CADStudio;
